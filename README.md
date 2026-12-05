@@ -22,7 +22,7 @@ Live at **[tvisham.github.io](https://tvisham.github.io)**.
 ├── .github/workflows/deploy.yml   # lint, test, build and deploy on push to main
 ├── public/                        # served as-is: favicon, robots.txt, résumé PDF
 ├── src/
-│   ├── assets/                    # images (sky.jpg, me.jpg, map.png, project screenshots…)
+│   ├── assets/                    # images and GIFs (me.jpg, seattle-postcard.jpg, project demos…)
 │   ├── components/                # one component + CSS module per UI piece
 │   │   ├── Window.tsx, TitleBar.tsx, Folder.tsx, Dock.tsx, Icon.tsx
 │   │   └── Hero, About, Internships, Extracurriculars, Projects, Awards, Skills, Contact
@@ -61,7 +61,7 @@ Components only render data, so content changes happen in `src/data/`:
 
 | File                  | What it holds                                                   |
 | --------------------- | --------------------------------------------------------------- |
-| `profile.ts`          | name, tagline, intro paragraph, location                        |
+| `profile.ts`          | name, tagline, intro paragraph, postcard, hometown              |
 | `links.ts`            | email, GitHub, LinkedIn, résumé path, section nav, contact copy |
 | `internships.ts`      | internship cards                                                |
 | `extracurriculars.ts` | Messages-window conversations                                   |
@@ -69,6 +69,6 @@ Components only render data, so content changes happen in `src/data/`:
 | `awards.ts`           | notification banners (icon, tile color, date)                   |
 | `skills.ts`           | the three skill columns                                         |
 
-**Images:** drop a file into `src/assets/` with the name the data file expects (for example `me.jpg`, `map.png`, `boeing.jpg`, `filinglens.png`) and it shows up automatically. Until then, a labeled placeholder box keeps the layout in place. `sky.jpg` sets the desktop background.
+**Images:** drop a file into `src/assets/` with the name the data file expects (for example `me.jpg`, `seattle-postcard.jpg`, `boeing.jpg`, `filinglens.gif`) and it shows up automatically. Until then, a labeled placeholder box keeps the layout in place. `sky.jpg` sets the desktop background. Animated project demos also take a first-frame still (`filinglens-still.png`), shown instead of the GIF to visitors who prefer reduced motion.
 
 **Résumé:** add or replace `public/Mishra_Tvisha_Resume.pdf`.

@@ -23,7 +23,8 @@ export function Projects() {
             <Window label={project.fileName} className={styles.window}>
               <Picture
                 src={project.image}
-                alt={`Screenshot of ${project.name}`}
+                still={project.still}
+                alt={project.imageAlt ?? `Screenshot of ${project.name}`}
                 placeholder={`${project.name} screenshot`}
                 className={styles.screenshot}
               />

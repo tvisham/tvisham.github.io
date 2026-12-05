@@ -47,8 +47,9 @@
   padding: clamp(1.25rem, 3vw, 2.25rem);
 }
 
-.campusBody {
-  padding: clamp(1.25rem, 3vw, 2.25rem);
+.postcardBody {
+  display: flex;
+  flex-direction: column;
 }
 
 .greeting {
@@ -68,21 +69,20 @@
   line-height: 1.65;
 }
 
-.campusPhoto {
-  aspect-ratio: 16 / 9;
+/* Edge to edge under the title bar; the window is the only frame. */
+.postcard {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1400 / 943;
   object-fit: cover;
-}
-
-.location {
-  margin-top: var(--space-4);
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  border-radius: 0;
 }
 
 .hometown {
-  font-size: 0.9rem;
-  color: var(--color-muted);
+  padding: var(--space-4) clamp(1.25rem, 3vw, 2.25rem) var(--space-5);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 480px) {

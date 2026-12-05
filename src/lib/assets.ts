@@ -1,4 +1,4 @@
-const images = import.meta.glob<string>("../assets/**/*.{jpg,jpeg,png,webp,avif,svg}", {
+const images = import.meta.glob<string>("../assets/**/*.{jpg,jpeg,png,webp,avif,svg,gif}", {
   eager: true,
   import: "default",
 });

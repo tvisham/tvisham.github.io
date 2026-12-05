@@ -7,9 +7,11 @@ type PictureProps = {
   placeholder?: string;
   className?: string;
   eager?: boolean;
+  /** Static image used instead of `src` when the visitor prefers reduced motion. */
+  still?: string;
 };
 
-export function Picture({ src, alt, placeholder, className, eager = false }: PictureProps) {
+export function Picture({ src, alt, placeholder, className, eager = false, still }: PictureProps) {
   const classes = [styles.frame, className].filter(Boolean).join(" ");
 
   if (!src) {
@@ -20,7 +22,7 @@ export function Picture({ src, alt, placeholder, className, eager = false }: Pic
     );
   }
 
-  return (
+  const image = (
     <img
       className={`${classes} ${styles.image}`}
       src={src}
@@ -28,5 +30,14 @@ export function Picture({ src, alt, placeholder, className, eager = false }: Pic
       loading={eager ? "eager" : "lazy"}
       decoding="async"
     />
+  );
+
+  if (!still) return image;
+
+  return (
+    <picture className={styles.picture}>
+      <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
+      {image}
+    </picture>
   );
 }

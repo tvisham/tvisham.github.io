@@ -21,14 +21,13 @@ export function About() {
         </Window>
       </div>
 
-      <Window label="Photos" className={styles.card} bodyClassName={styles.campusBody}>
+      <Window label="Photos" className={styles.card} bodyClassName={styles.postcardBody}>
         <Picture
-          src={profile.campusPhoto}
-          alt="The Illini Union on the Main Quad at the University of Illinois"
-          placeholder="Photo: the Illini Union"
-          className={styles.campusPhoto}
+          src={profile.postcard}
+          alt="Greetings from Seattle postcard"
+          placeholder="seattle-postcard.jpg"
+          className={styles.postcard}
         />
-        <p className={styles.location}>{profile.location}</p>
         <p className={styles.hometown}>{profile.hometown}</p>
       </Window>
     </section>

@@ -1,0 +1,35 @@
+.note {
+  width: 16rem;
+  max-width: 100%;
+  padding: var(--space-4) var(--space-5);
+  background: #fff6a8;
+  border-radius: 6px;
+  box-shadow: 0 8px 18px rgba(40, 70, 110, 0.18);
+  transform: rotate(1.5deg);
+}
+
+.label {
+  margin-bottom: var(--space-2);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c5426;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.title {
+  font-style: italic;
+}
+
+.by {
+  display: block;
+  font-size: 0.75rem;
+  color: #6f6845;
+}

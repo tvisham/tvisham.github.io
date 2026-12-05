@@ -39,7 +39,7 @@ describe("Extracurriculars", () => {
     }
   });
 
-  it("shows DECA's press links and skips ones without a url", async () => {
+  it("shows the DECA FOX 13 article link and skips links without a url", async () => {
     const user = userEvent.setup();
     render(<Extracurriculars />);
 
@@ -57,12 +57,9 @@ describe("Extracurriculars", () => {
     expect(article).toHaveAttribute("rel", "noopener noreferrer");
     expect(article).toHaveTextContent("fox13seattle.com");
 
-    expect(within(conversation).getByRole("link", { name: /FOX 13 video/ })).toHaveAttribute(
-      "href",
-      "https://www.fox13seattle.com/video/1659418",
-    );
     expect(within(conversation).queryByRole("link", { name: /Seattle Times/ })).toBeNull();
-    expect(within(conversation).getAllByRole("link")).toHaveLength(2);
+    expect(within(conversation).queryByRole("link", { name: /video/i })).toBeNull();
+    expect(within(conversation).getAllByRole("link")).toHaveLength(1);
   });
 
   it("shows no link bubbles for a role without links", () => {

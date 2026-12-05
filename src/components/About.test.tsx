@@ -6,21 +6,18 @@ import styles from "./About.module.css";
 describe("About", () => {
   it("renders exactly two cards with the same card styling", () => {
     const { container } = render(<About />);
-    const cards = container.querySelectorAll(`.${styles.card}`);
 
-    expect(cards).toHaveLength(2);
+    expect(container.querySelectorAll(`.${styles.card}`)).toHaveLength(2);
     expect(screen.getByRole("heading", { name: /Hi! I'm TVISHA MISHRA/ })).toBeInTheDocument();
-    expect(screen.getByText("Urbana-Champaign, IL")).toBeInTheDocument();
-    expect(screen.getByText("from Seattle, WA")).toBeInTheDocument();
   });
 
-  it("shows the Illini Union photo, or a labeled placeholder until it's added", () => {
+  it("shows the Seattle postcard and hometown, without Urbana-Champaign", () => {
     render(<About />);
 
-    expect(
-      screen.getByRole("img", {
-        name: "The Illini Union on the Main Quad at the University of Illinois",
-      }),
-    ).toBeInTheDocument();
+    const postcard = screen.getByRole("img", { name: "Greetings from Seattle postcard" });
+    expect(postcard.tagName).toBe("IMG");
+    expect(postcard.getAttribute("src")).toMatch(/seattle-postcard.*\.jpg/);
+    expect(screen.getByText("from Seattle, WA")).toBeInTheDocument();
+    expect(screen.queryByText(/Urbana-Champaign, IL/)).toBeNull();
   });
 });

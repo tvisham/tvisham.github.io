@@ -12,8 +12,7 @@ export type Profile = {
   intro: RichText;
   /** Decorative pennant on the intro card's corner. */
   pennant?: string;
-  campusPhoto?: string;
-  location: string;
+  postcard?: string;
   hometown: string;
 };
 
@@ -31,7 +30,6 @@ export const profile: Profile = {
     ".",
   ],
   pennant: asset("uiuc-pennant.png"),
-  campusPhoto: asset("illini-union.jpg"),
-  location: "Urbana-Champaign, IL",
+  postcard: asset("seattle-postcard.jpg"),
   hometown: "from Seattle, WA",
 };

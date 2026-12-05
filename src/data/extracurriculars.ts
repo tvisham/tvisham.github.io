@@ -70,7 +70,6 @@ export const extracurriculars: Extracurricular[] = [
         label: "FOX 13: WA teens push for earlier financial literacy education",
         url: "https://www.fox13seattle.com/news/teens-early-financial-literacy-debt",
       },
-      { label: "FOX 13 video", url: "https://www.fox13seattle.com/video/1659418" },
       {
         label: "Seattle Times: Invest in Students' Futures by Mandating Financial Literacy",
         url: "#",
