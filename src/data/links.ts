@@ -20,8 +20,8 @@ export const sectionLinks: SectionLink[] = [
   { id: "internships", label: "internships" },
   { id: "extracurriculars", label: "extracurriculars" },
   { id: "projects", label: "projects" },
-  { id: "awards", label: "awards" },
   { id: "skills", label: "skills" },
+  { id: "awards", label: "awards" },
 ];
 
 export const contact = {

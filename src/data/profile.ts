@@ -10,7 +10,9 @@ export type Profile = {
   domain: string;
   photo?: string;
   intro: RichText;
-  map?: string;
+  /** Decorative pennant on the intro card's corner. */
+  pennant?: string;
+  campusPhoto?: string;
   location: string;
   hometown: string;
 };
@@ -28,7 +30,8 @@ export const profile: Profile = {
     { mark: "data pipelines, machine-learning models and AI agents" },
     ".",
   ],
-  map: asset("map.png"),
+  pennant: asset("uiuc-pennant.png"),
+  campusPhoto: asset("illini-union.jpg"),
   location: "Urbana-Champaign, IL",
   hometown: "from Seattle, WA",
 };

@@ -46,3 +46,17 @@
   text-align: center;
   white-space: nowrap;
 }
+
+@media (max-width: 480px) {
+  .folder {
+    min-width: 0;
+  }
+
+  .icon {
+    width: 44px;
+  }
+
+  .label {
+    font-size: 11px;
+  }
+}

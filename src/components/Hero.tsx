@@ -29,7 +29,7 @@ export function Hero() {
                 <mark>{profile.lastName}</mark>
               </span>
             </h1>
-            <nav aria-label="Sections">
+            <nav aria-label="Sections" className={styles.nav}>
               <ul className={styles.folders}>
                 {heroFolders.map(({ id, label }) => (
                   <li key={id}>

@@ -15,8 +15,17 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <h2 id={id} className={`${styles.heading} ${styles[size]}`}>
-      {highlight ? <mark>{children}</mark> : children}
-      <span className={styles.period}>.</span>
+      {highlight ? (
+        <span className={styles.highlighted}>
+          <mark className={styles.mark}>{children}</mark>
+          <span className={styles.period}>.</span>
+        </span>
+      ) : (
+        <>
+          {children}
+          <span className={styles.period}>.</span>
+        </>
+      )}
     </h2>
   );
 }

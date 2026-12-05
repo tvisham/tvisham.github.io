@@ -16,3 +16,23 @@
 .period {
   color: var(--color-pink);
 }
+
+/* Keeps the period on the same line as the highlighted word. */
+.highlighted {
+  white-space: nowrap;
+}
+
+.mark {
+  padding: 0 0.06em;
+  background: linear-gradient(
+    transparent 14%,
+    var(--color-highlight) 14%,
+    var(--color-highlight) 86%,
+    transparent 86%
+  );
+}
+
+/* Pulls the period in against the highlight's edge; the glyph has its own side space. */
+.mark + .period {
+  margin-left: -0.03em;
+}

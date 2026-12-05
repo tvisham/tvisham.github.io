@@ -28,8 +28,8 @@ export function App() {
           <Internships />
           <Extracurriculars />
           <Projects />
-          <Awards />
           <Skills />
+          <Awards />
           <Contact />
         </main>
         <footer className={styles.footer}>

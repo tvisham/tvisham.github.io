@@ -39,6 +39,39 @@ describe("Extracurriculars", () => {
     }
   });
 
+  it("shows DECA's press links and skips ones without a url", async () => {
+    const user = userEvent.setup();
+    render(<Extracurriculars />);
+
+    await user.click(getThreadButton("DECA"));
+    const conversation = screen.getByRole("region", { name: "Conversation with DECA" });
+
+    const article = within(conversation).getByRole("link", {
+      name: /FOX 13: WA teens push for earlier financial literacy education/,
+    });
+    expect(article).toHaveAttribute(
+      "href",
+      "https://www.fox13seattle.com/news/teens-early-financial-literacy-debt",
+    );
+    expect(article).toHaveAttribute("target", "_blank");
+    expect(article).toHaveAttribute("rel", "noopener noreferrer");
+    expect(article).toHaveTextContent("fox13seattle.com");
+
+    expect(within(conversation).getByRole("link", { name: /FOX 13 video/ })).toHaveAttribute(
+      "href",
+      "https://www.fox13seattle.com/video/1659418",
+    );
+    expect(within(conversation).queryByRole("link", { name: /Seattle Times/ })).toBeNull();
+    expect(within(conversation).getAllByRole("link")).toHaveLength(2);
+  });
+
+  it("shows no link bubbles for a role without links", () => {
+    render(<Extracurriculars />);
+    const conversation = screen.getByRole("region", { name: "Conversation with CUBE Consulting" });
+
+    expect(within(conversation).queryAllByRole("link")).toHaveLength(0);
+  });
+
   it("can be operated with the keyboard", async () => {
     const user = userEvent.setup();
     render(<Extracurriculars />);

@@ -1,6 +1,6 @@
 import { internships } from "../data/internships";
 import { links, sectionLinks } from "../data/links";
-import { Picture } from "./Picture";
+import { InternshipCard } from "./InternshipCard";
 import { SectionHeading } from "./SectionHeading";
 import { Window } from "./Window";
 import styles from "./Internships.module.css";
@@ -44,17 +44,8 @@ export function Internships() {
           <SectionHeading id="internships-heading">internships</SectionHeading>
           <ul className={styles.grid}>
             {internships.map((internship) => (
-              <li key={internship.org} className={styles.card}>
-                <Picture
-                  src={internship.image}
-                  alt={`${internship.org} internship`}
-                  placeholder={internship.org}
-                />
-                <h3 className={styles.org}>{internship.org}</h3>
-                <p className={styles.meta}>
-                  {internship.role} · {internship.dates} · {internship.place}
-                </p>
-                <p className={styles.bio}>{internship.bio}</p>
+              <li key={internship.org}>
+                <InternshipCard internship={internship} />
               </li>
             ))}
           </ul>

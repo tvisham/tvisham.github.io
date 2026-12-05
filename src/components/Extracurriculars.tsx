@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { extracurriculars } from "../data/extracurriculars";
+import { displayDomain, isLiveUrl } from "../lib/urls";
 import { SectionHeading } from "./SectionHeading";
 import { Window } from "./Window";
 import styles from "./Extracurriculars.module.css";
@@ -9,6 +10,7 @@ const conversationId = "extracurricular-conversation";
 export function Extracurriculars() {
   const [selectedId, setSelectedId] = useState(extracurriculars[0]?.id);
   const selected = extracurriculars.find(({ id }) => id === selectedId);
+  const links = selected?.links?.filter(({ url }) => isLiveUrl(url)) ?? [];
 
   return (
     <section id="extracurriculars" aria-labelledby="extracurriculars-heading">
@@ -60,6 +62,25 @@ export function Extracurriculars() {
                   {selected.messages.map((message) => (
                     <li key={message} className={styles.bubble}>
                       {message}
+                    </li>
+                  ))}
+                  {links.map(({ label, url }) => (
+                    <li key={url} className={styles.attachment}>
+                      <a
+                        className={styles.linkPreview}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className={styles.linkText}>
+                          <span className={styles.linkLabel}>{label}</span>
+                          <span className={styles.linkDomain}>{displayDomain(url)}</span>
+                        </span>
+                        <span className={styles.linkArrow} aria-hidden="true">
+                          ↗
+                        </span>
+                        <span className="visually-hidden"> (opens in a new tab)</span>
+                      </a>
                     </li>
                   ))}
                 </ul>

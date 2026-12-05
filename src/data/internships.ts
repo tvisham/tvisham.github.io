@@ -1,4 +1,4 @@
-import { asset } from "../lib/assets";
+import { photos, type Photo } from "../lib/assets";
 
 export type Internship = {
   org: string;
@@ -6,7 +6,8 @@ export type Internship = {
   dates: string;
   place: string;
   bio: string;
-  image?: string;
+  /** Cards with photos show them in a popup on hover, focus or tap; the first is in front. */
+  images?: Photo[];
 };
 
 export const internships: Internship[] = [
@@ -16,7 +17,17 @@ export const internships: Internship[] = [
     dates: "Jul 2026",
     place: "NYC",
     bio: "Flown out for intensive problem-solving sessions in probability, game theory and functional programming with traders and engineers.",
-    image: asset("jane-street.jpg"),
+    images: photos(
+      {
+        path: "jane-street.jpg",
+        alt: "Tvisha at Jane Street's WiSE program in New York",
+        objectPosition: "50% 25%",
+      },
+      {
+        path: "jane-street-group.jpg",
+        alt: "Tvisha with fellow WiSE participants at Jane Street",
+      },
+    ),
   },
   {
     org: "Boeing",
@@ -24,7 +35,11 @@ export const internships: Internship[] = [
     dates: "Jun–Aug 2025",
     place: "Everett, WA",
     bio: "Traced a production-line bottleneck with Lean Six Sigma and data analysis and presented the fix to executives; assembled a 787 rib panel.",
-    image: asset("boeing.jpg"),
+    images: photos({
+      path: "boeing.jpg",
+      alt: "Tvisha at Boeing's Everett factory",
+      objectPosition: "55% 35%",
+    }),
   },
   {
     org: "Saffron",
@@ -32,7 +47,7 @@ export const internships: Internship[] = [
     dates: "Jul 2024–May 2025",
     place: "Mill Creek, WA",
     bio: "Research, data collection and cleaning to support and optimize AI models for the telecom industry.",
-    image: asset("saffron.jpg"),
+    images: photos({ path: "saffron.jpg", alt: "Tvisha at Saffron" }),
   },
   {
     org: "Quadrant Technologies",
@@ -40,6 +55,6 @@ export const internships: Internship[] = [
     dates: "Jun–Aug 2024",
     place: "Seattle, WA",
     bio: "Full-stack restaurant billing and customer-insights app with SQL analytics, Azure DevOps CI/CD and an LLM chatbot.",
-    image: asset("quadrant.jpg"),
+    images: photos({ path: "quadrant.jpg", alt: "Tvisha at Quadrant Technologies" }),
   },
 ];

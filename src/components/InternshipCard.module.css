@@ -1,0 +1,47 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4);
+  background: #faf8f4;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.hasPhoto {
+  cursor: default;
+  transition: border-color 0.15s ease;
+}
+
+.hasPhoto:hover,
+.hasPhoto:focus-visible {
+  border-color: var(--color-pink);
+}
+
+.org {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cameraHint {
+  flex: none;
+  color: var(--color-muted);
+}
+
+.meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-pink-strong);
+}
+
+.bio {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

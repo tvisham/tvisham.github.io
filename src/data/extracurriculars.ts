@@ -13,9 +13,6 @@ export type Extracurricular = {
   badgeColor: string;
   messages: string[];
   links?: ExtracurricularLink[];
-  /** File name in src/assets/awards/. */
-  image?: string;
-  imageAlt?: string;
 };
 
 export const extracurriculars: Extracurricular[] = [
@@ -79,7 +76,5 @@ export const extracurriculars: Extracurricular[] = [
         url: "#",
       },
     ],
-    image: "deca.jpg",
-    imageAlt: "Tvisha at the DECA International Career Development Conference",
   },
 ];

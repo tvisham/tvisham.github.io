@@ -42,12 +42,31 @@ describe("hero navigation", () => {
   });
 });
 
+describe("section order", () => {
+  it("puts Skills before Awards on the page and in the sidebar", () => {
+    render(<App />);
+    const skills = document.getElementById("skills")!;
+    const awards = document.getElementById("awards")!;
+
+    expect(skills.compareDocumentPosition(awards) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    const sidebar = screen.getByRole("navigation", { name: "Finder sidebar" });
+    const labels = within(sidebar)
+      .getAllByRole("link")
+      .map((link) => link.textContent);
+    expect(labels.indexOf("Skills")).toBeLessThan(labels.indexOf("Awards"));
+  });
+});
+
 describe("images", () => {
-  it("gives every image alt text", () => {
+  it("gives every image alt text, or hides decorative ones", () => {
     const { container } = render(<App />);
 
     for (const image of container.querySelectorAll("img")) {
-      expect(image.getAttribute("alt")?.trim()).toBeTruthy();
+      const alt = image.getAttribute("alt");
+      expect(alt, image.src).not.toBeNull();
+      // Decorative images may use alt="" only when hidden from assistive tech.
+      if (alt === "") expect(image).toHaveAttribute("aria-hidden", "true");
     }
     for (const placeholder of container.querySelectorAll('[role="img"]')) {
       expect(placeholder.getAttribute("aria-label")?.trim()).toBeTruthy();

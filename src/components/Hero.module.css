@@ -77,6 +77,12 @@
   margin-top: 0.06em;
 }
 
+/* The m has more left side space than the t, so the highlight is pulled past the padding. */
+.line mark {
+  padding: 0 0.06em;
+  margin-left: -0.1em;
+}
+
 .folders {
   display: flex;
   flex-wrap: wrap;
@@ -96,6 +102,7 @@
 
 .photoImage {
   aspect-ratio: 4 / 5;
+  object-position: 50% 30%;
   border-radius: 2px;
 }
 
@@ -111,5 +118,29 @@
   .photo {
     flex-basis: 14rem;
     transform: rotate(2deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .intro,
+  .nav {
+    width: 100%;
+  }
+
+  /* 3 + 2, centered, so no folder sits alone on its own line. */
+  .folders {
+    justify-content: center;
+    gap: var(--space-2) 0;
+    margin-left: 0;
+  }
+
+  .folders > li {
+    display: flex;
+    justify-content: center;
+    flex: 0 0 33.333%;
+  }
+
+  .photoImage {
+    max-height: 320px;
   }
 }

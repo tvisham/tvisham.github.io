@@ -11,7 +11,6 @@
 .messages {
   display: grid;
   grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-  min-height: 24rem;
 }
 
 .threads {
@@ -111,8 +110,51 @@
   border-radius: 20px 20px 20px 6px;
 }
 
+.attachment {
+  max-width: min(26rem, 88%);
+}
+
+.linkPreview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+  background: var(--color-bubble);
+  border-radius: 18px;
+  transition: background-color 0.15s ease;
+}
+
+.linkPreview:hover {
+  background: #dcdce0;
+}
+
+.linkText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.linkLabel {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.linkDomain {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.linkArrow {
+  flex: none;
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .bubble {
+  .bubble,
+  .attachment {
     animation: pop-in 0.3s ease both;
   }
 
@@ -135,7 +177,6 @@
 @media (max-width: 760px) {
   .messages {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
   }
 
   .threads {

@@ -1,3 +1,5 @@
+import { photos, type Photo } from "../lib/assets";
+
 export type AwardIcon =
   "pen" | "briefcase" | "graduationCap" | "laptopCode" | "trophy" | "medal" | "book";
 
@@ -10,9 +12,8 @@ export type Award = {
   color: string;
   /** Where the banner links. */
   url?: string;
-  /** File name in src/assets/awards/. */
-  image?: string;
-  imageAlt?: string;
+  /** Shown in a preview on hover, focus or tap. */
+  images?: Photo[];
 };
 
 export const awards: Award[] = [
@@ -22,6 +23,11 @@ export const awards: Award[] = [
     date: "Jun 2026",
     icon: "pen",
     color: "#0b57d0",
+    url: "https://www.boeing.com/company/about-bca/washington/boeing-seahawks-and-partnership-for-learning-honor-50-students-at-stem-signing-day",
+    images: photos({
+      path: "awards/stem-signing-day.jpg",
+      alt: "Tvisha Mishra introduced on stage at Washington STEM Signing Day",
+    }),
   },
   {
     title: "DECA Top 20 International Finalist",
@@ -30,8 +36,6 @@ export const awards: Award[] = [
     icon: "briefcase",
     color: "#1f8fd6",
     url: "https://www.fox13seattle.com/news/teens-early-financial-literacy-debt",
-    image: "deca.jpg",
-    imageAlt: "Tvisha at the DECA International Career Development Conference",
   },
   {
     title: "InspirASIAN Scholar",
@@ -39,6 +43,7 @@ export const awards: Award[] = [
     date: "Apr 2026",
     icon: "graduationCap",
     color: "#e8a317",
+    url: "https://inspirasian.us/scholarships",
   },
   {
     title: "NCWIT Aspirations in Computing",
@@ -46,6 +51,7 @@ export const awards: Award[] = [
     date: "Mar 2026",
     icon: "laptopCode",
     color: "#7a4cc2",
+    url: "https://aspirations.org",
   },
   {
     title: "FIRST Robotics World Champion",
@@ -53,6 +59,7 @@ export const awards: Award[] = [
     date: "2025",
     icon: "trophy",
     color: "#e0457b",
+    url: "https://www.onshape.com/en/blog/spectre-2025-first-world-championship-robot-built-in-cloud-native-cad",
   },
   {
     title: "Soroptimist International Scholar",
@@ -65,5 +72,6 @@ export const awards: Award[] = [
     detail: "Scholarship",
     icon: "book",
     color: "#d9534f",
+    url: "https://bold.org/scholarships/otto-bear-memorial-scholarship/",
   },
 ];

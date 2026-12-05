@@ -32,18 +32,4 @@ export const projects: Project[] = [
     image: asset("dwts.png"),
     links: [{ label: "GitHub", href: "#" }],
   },
-  {
-    fileName: "gatebite.app",
-    name: "GateBite",
-    summary: "Description coming soon.",
-    image: asset("gatebite.png"),
-    links: [{ label: "GitHub", href: "#" }],
-  },
-  {
-    fileName: "calendar-ext",
-    name: "Calendar Sub-groups",
-    summary: "Google Calendar sub-group extension.",
-    image: asset("calendar-ext.png"),
-    links: [{ label: "GitHub", href: "#" }],
-  },
 ];
