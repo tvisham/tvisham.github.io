@@ -1,6 +1,6 @@
 # tvisham.github.io
 
-![Screenshot of the portfolio](docs/screenshot.png)
+![Preview of the portfolio](public/og-image.png)
 
 Live at **[tvisham.github.io](https://tvisham.github.io)**.
 
@@ -18,15 +18,16 @@ Live at **[tvisham.github.io](https://tvisham.github.io)**.
 ```
 .
 ├── .github/workflows/deploy.yml   # lint, test, build and deploy on push to main
-├── public/                        # served as-is: favicon, robots.txt, résumé PDF
+├── public/                        # served as-is: favicon, robots.txt, résumé PDF, og-image.png
 ├── src/
-│   ├── assets/                    # images and GIFs (me.jpg, seattle-postcard.jpg, project demos…)
-│   ├── components/                # one component + CSS module per UI piece
-│   │   ├── Window.tsx, TitleBar.tsx, Folder.tsx, Dock.tsx, Icon.tsx
-│   │   └── Hero, About, Experience, Extracurriculars, Projects, Awards, Skills, Contact
+│   ├── assets/                    # images and GIFs, plus logos/ and awards/ subfolders
+│   ├── components/                # one component + CSS module (+ test) per UI piece
+│   │   ├── Window, TitleBar, Folder, Dock, Icon, Picture, PhotoPreview, SectionHeading
+│   │   ├── Hero, About, Experience, Extracurriculars, Projects, Skills, Awards, Contact
+│   │   └── OnRepeat, Currently       # the About section's music widget and sticky note
 │   ├── data/                      # all site content, with exported TypeScript types
-│   ├── hooks/useInView.ts         # scroll-reveal for the award banners
-│   ├── lib/assets.ts              # looks up images in src/assets by file name
+│   ├── hooks/                     # useInView (scroll reveal), usePhotoPreview (one preview at a time)
+│   ├── lib/                       # assets (image lookup), urls, previewPlacement
 │   ├── styles/                    # tokens.css (design tokens) and global.css
 │   ├── App.tsx
 │   └── main.tsx
@@ -42,6 +43,7 @@ Requires Node 20+.
 npm install
 npm run dev       # start the dev server at http://localhost:5173
 npm run lint      # ESLint
+npm run format    # Prettier
 npm test          # Vitest, single run (npm run test:watch to watch)
 npm run build     # type-check and build to dist/
 npm run preview   # serve the production build locally
@@ -68,6 +70,6 @@ Components only render data, so content changes happen in `src/data/`:
 | `currently.ts`        | the "on repeat" song and the "currently" sticky note            |
 | `extracurriculars.ts` | Messages-window conversations and logos                         |
 
-**Images:** drop a file into `src/assets/` with the name the data file expects (for example `me.jpg`, `seattle-postcard.jpg`, `boeing.jpg`, `filinglens.gif`) and it shows up automatically. Until then, a labeled placeholder box keeps the layout in place. `sky.jpg` sets the desktop background. Animated project demos also take a first-frame still (`filinglens-still.png`), shown instead of the GIF to visitors who prefer reduced motion.
+**Images:** drop a file into `src/assets/` with the name the data file expects (for example `me.jpg`, `seattle-postcard.jpg`, `album-dreams.jpg`, `logos/deca.png`, `awards/stem-signing-day.jpg`) and it shows up automatically. Until then, a labeled placeholder box keeps the layout in place. `sky.jpg` sets the desktop background. Animated project demos also take a first-frame still (`filinglens-still.png`), shown instead of the GIF to visitors who prefer reduced motion.
 
 **Résumé:** add or replace `public/Mishra_Tvisha_Resume.pdf`.
