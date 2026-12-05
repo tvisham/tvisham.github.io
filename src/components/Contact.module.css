@@ -1,0 +1,89 @@
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.headingWrap {
+  justify-self: center;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+}
+
+.fields {
+  padding: 0 clamp(1rem, 3vw, 1.75rem);
+}
+
+.field {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.field dt {
+  color: var(--color-muted);
+}
+
+.field dd {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.field a {
+  color: var(--color-link);
+}
+
+.compose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) clamp(1rem, 3vw, 1.75rem);
+  min-height: 9rem;
+}
+
+.compose a {
+  font-weight: 600;
+  color: var(--color-link);
+}
+
+.availability {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.5rem);
+}
+
+.send {
+  padding: 0.6rem 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: var(--color-link);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 12px rgba(11, 87, 208, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.send:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .headingWrap {
+    justify-self: start;
+  }
+}

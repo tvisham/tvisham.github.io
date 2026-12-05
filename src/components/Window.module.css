@@ -1,0 +1,10 @@
+.window {
+  background: var(--color-surface);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+}
+
+.body {
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+}

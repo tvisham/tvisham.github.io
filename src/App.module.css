@@ -1,0 +1,53 @@
+.desktop {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+/* A fixed layer instead of background-attachment: fixed, which is unreliable on iOS. */
+.desktop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-sky) var(--sky-image, none) center / cover no-repeat;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--space-6);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.footer {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.skipLink {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 700;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}

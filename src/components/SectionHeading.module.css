@@ -1,0 +1,18 @@
+.heading {
+  font-weight: 900;
+  text-transform: lowercase;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.regular {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.large {
+  font-size: clamp(3rem, 9vw, 5.5rem);
+}
+
+.period {
+  color: var(--color-pink);
+}

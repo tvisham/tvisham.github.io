@@ -1,0 +1,39 @@
+:root {
+  --color-sky: #c7ddf3;
+  --color-text: #1a1a1a;
+  --color-muted: #595959;
+  --color-pink: #e0457b;
+  --color-pink-strong: #c2185b;
+  --color-folder: #f6b6cf;
+  --color-highlight: #fff15a;
+  --color-surface: #ffffff;
+  --color-titlebar: #f1ede6;
+  --color-border: #e6e0d6;
+  --color-bubble: #e9e9eb;
+  --color-link: #0b57d0;
+
+  --dot-close: #ff5f57;
+  --dot-minimize: #febc2e;
+  --dot-zoom: #28c840;
+
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius-window: 18px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  --shadow-window: 0 14px 40px rgba(40, 70, 110, 0.18);
+  --shadow-soft: 0 6px 18px rgba(40, 70, 110, 0.12);
+
+  --max-width: 1140px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --section-gap: clamp(3rem, 8vw, 6rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+}

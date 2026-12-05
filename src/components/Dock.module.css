@@ -1,0 +1,49 @@
+.dock {
+  display: flex;
+  justify-content: center;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-3);
+  padding: 0.6rem 0.75rem;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.item {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 14px;
+  box-shadow: 0 3px 8px rgba(40, 70, 110, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.item:hover {
+  transform: translateY(-6px) scale(1.08);
+}
+
+.light {
+  background: #fff;
+}
+
+.dark {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.linkedin {
+  background: #0a66c2;
+  color: #fff;
+}
+
+.resume {
+  background: var(--color-highlight);
+  color: var(--color-text);
+}
