@@ -58,6 +58,16 @@
   border-radius: 50%;
 }
 
+.logo {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+}
+
 .threadText {
   display: flex;
   flex-direction: column;

@@ -3,6 +3,16 @@ import { asset } from "../lib/assets";
 /** Plain strings render as-is; `{ mark }` segments get the yellow highlighter. */
 export type RichText = Array<string | { mark: string }>;
 
+export type Education = {
+  school: string;
+  degree: string;
+  minor?: string;
+  graduation: string;
+  /** Left out until filled in; nothing renders for it while empty. */
+  gpa?: string;
+  coursework?: string[];
+};
+
 export type Profile = {
   firstName: string;
   lastName: string;
@@ -14,13 +24,14 @@ export type Profile = {
   pennant?: string;
   postcard?: string;
   hometown: string;
+  education: Education;
 };
 
 export const profile: Profile = {
   firstName: "tvisha",
   lastName: "mishra",
   tagline: "computer science @ uiuc",
-  domain: "tvishamishra.com",
+  domain: "tvisham.github.io",
   photo: asset("me.jpg"),
   intro: [
     "I'm a ",
@@ -32,4 +43,10 @@ export const profile: Profile = {
   pennant: asset("uiuc-pennant.png"),
   postcard: asset("seattle-postcard.jpg"),
   hometown: "from Seattle, WA",
+  education: {
+    school: "University of Illinois Urbana-Champaign",
+    degree: "B.S. Computer Science",
+    minor: "Minor in Statistics",
+    graduation: "Expected May 2029",
+  },
 };

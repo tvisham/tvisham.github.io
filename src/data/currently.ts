@@ -21,7 +21,7 @@ export const currently: Currently = {
   song: {
     title: "Dreams",
     artist: "The Cranberries",
-    albumArt: asset("dreams.jpg"),
+    albumArt: asset("album-dreams.jpg"),
     url: "",
   },
   reading: "Making Numbers Count",

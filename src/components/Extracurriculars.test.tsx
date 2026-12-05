@@ -69,6 +69,23 @@ describe("Extracurriculars", () => {
     expect(within(conversation).queryAllByRole("link")).toHaveLength(0);
   });
 
+  it.each([
+    { org: "CUBE Consulting", initials: "CUBE", file: /logos\/cube.*\.png$/ },
+    { org: "HackIllinois", initials: "HI", file: /logos\/hackillinois.*\.png$/ },
+    { org: "FRC Team 2910", initials: "2910", file: /logos\/frc-2910.*\.png$/ },
+    { org: "DECA", initials: "DECA", file: /logos\/deca.*\.png$/ },
+  ])("shows the $org logo instead of the initials badge", ({ org, initials, file }) => {
+    render(<Extracurriculars />);
+    const row = getThreadButton(org);
+    const logo = within(row).getByRole("img", { name: `${org} logo` });
+
+    expect(logo.getAttribute("src")).toMatch(file);
+    // DECA's initials are its name, so only the name may match.
+    expect(within(row).queryAllByText(initials, { exact: true })).toHaveLength(
+      initials === org ? 1 : 0,
+    );
+  });
+
   it("can be operated with the keyboard", async () => {
     const user = userEvent.setup();
     render(<Extracurriculars />);

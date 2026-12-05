@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { awards, type Award } from "../data/awards";
+import { awards, scholarships, scholarshipsCard, type Award } from "../data/awards";
 import { useInView } from "../hooks/useInView";
 import { usePhotoPreview } from "../hooks/usePhotoPreview";
 import { isLiveUrl } from "../lib/urls";
@@ -15,15 +15,56 @@ export function Awards() {
         <SectionHeading id="awards-heading" highlight size="large">
           awards
         </SectionHeading>
-        <p className={styles.count}>{awards.length} notifications</p>
+        <p className={styles.count}>{awards.length + 1} notifications</p>
       </div>
 
       <ul className={styles.stack}>
         {awards.map((award, index) => (
           <Banner key={award.title} award={award} index={index} />
         ))}
+        <ScholarshipsBanner index={awards.length} />
       </ul>
     </section>
+  );
+}
+
+function ScholarshipsBanner({ index }: { index: number }) {
+  const [ref, inView] = useInView<HTMLLIElement>();
+  const style = { "--delay": `${(index % 3) * 70}ms` } as CSSProperties;
+  const { title, icon, color } = scholarshipsCard;
+
+  return (
+    <li ref={ref} className={styles.item} data-visible={inView} style={style}>
+      <div className={styles.banner} role="group" aria-labelledby="scholarships-title">
+        <span className={styles.tile} style={{ backgroundColor: color }}>
+          <Icon name={icon} size={22} />
+        </span>
+        <div className={styles.text}>
+          <h3 id="scholarships-title" className={styles.title}>
+            {title}
+          </h3>
+          <ul className={styles.scholarships}>
+            {scholarships.map(({ name, url }) => (
+              <li key={name}>
+                {isLiveUrl(url) ? (
+                  <a
+                    className={styles.scholarshipLink}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {name}
+                    <span className="visually-hidden"> (opens in new tab)</span>
+                  </a>
+                ) : (
+                  name
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </li>
   );
 }
 

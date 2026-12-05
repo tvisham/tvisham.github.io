@@ -9,7 +9,7 @@ describe("hero navigation", () => {
     const nav = screen.getByRole("navigation", { name: "Sections" });
 
     const expected: Record<string, string> = {
-      internships: "#internships",
+      experience: "#experience",
       extracurriculars: "#extracurriculars",
       projects: "#projects",
       awards: "#awards",
@@ -39,6 +39,38 @@ describe("hero navigation", () => {
       const id = anchor.getAttribute("href")!.slice(1);
       expect(document.getElementById(id), `missing #${id}`).toBeInTheDocument();
     }
+  });
+});
+
+describe("experience section", () => {
+  it("is titled experience. and named Experience in the Finder sidebar", () => {
+    render(<App />);
+    const section = document.getElementById("experience")!;
+
+    expect(within(section).getByRole("heading", { level: 2 })).toHaveTextContent(/^experience\.$/);
+    const sidebar = screen.getByRole("navigation", { name: "Finder sidebar" });
+    expect(within(sidebar).getByRole("link", { name: "Experience" })).toHaveAttribute(
+      "href",
+      "#experience",
+    );
+    expect(document.getElementById("internships")).toBeNull();
+  });
+});
+
+describe("links", () => {
+  it("has no placeholder # hrefs anywhere on the page", () => {
+    const { container } = render(<App />);
+
+    expect(container.querySelectorAll('a[href="#"]')).toHaveLength(0);
+  });
+});
+
+describe("widgets", () => {
+  it("renders the music widget and sticky note once each", () => {
+    render(<App />);
+
+    expect(screen.getAllByRole("complementary", { name: "On repeat" })).toHaveLength(1);
+    expect(screen.getAllByRole("complementary", { name: "Currently" })).toHaveLength(1);
   });
 });
 

@@ -38,14 +38,6 @@ export const awards: Award[] = [
     url: "https://www.fox13seattle.com/news/teens-early-financial-literacy-debt",
   },
   {
-    title: "InspirASIAN Scholar",
-    detail: "InspirASIAN",
-    date: "Apr 2026",
-    icon: "graduationCap",
-    color: "#e8a317",
-    url: "https://inspirasian.us/scholarships",
-  },
-  {
     title: "NCWIT Aspirations in Computing",
     detail: "Washington Winner · National Honorable Mention",
     date: "Mar 2026",
@@ -61,17 +53,26 @@ export const awards: Award[] = [
     color: "#e0457b",
     url: "https://www.onshape.com/en/blog/spectre-2025-first-world-championship-robot-built-in-cloud-native-cad",
   },
+];
+
+export type Scholarship = {
+  name: string;
+  /** Plain text when undefined. */
+  url?: string;
+};
+
+/** Shown together on one "Scholarships" card, in this order. */
+export const scholarships: Scholarship[] = [
+  { name: "InspirASIAN Scholarship", url: "https://inspirasian.us/scholarships" },
+  { name: "Soroptimist Scholarship" },
   {
-    title: "Soroptimist International Scholar",
-    detail: "Scholarship",
-    icon: "medal",
-    color: "#2a9d6f",
-  },
-  {
-    title: "Otto Bear Memorial Scholar",
-    detail: "Scholarship",
-    icon: "book",
-    color: "#d9534f",
+    name: "Otto Bear Memorial Scholarship",
     url: "https://bold.org/scholarships/otto-bear-memorial-scholarship/",
   },
 ];
+
+export const scholarshipsCard = {
+  title: "Scholarships",
+  icon: "graduationCap",
+  color: "#e8a317",
+} as const satisfies { title: string; icon: AwardIcon; color: string };

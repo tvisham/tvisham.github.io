@@ -1,15 +1,15 @@
-import { internships } from "../data/internships";
+import { experience } from "../data/experience";
 import { links, sectionLinks } from "../data/links";
-import { InternshipCard } from "./InternshipCard";
+import { ExperienceCard } from "./ExperienceCard";
 import { SectionHeading } from "./SectionHeading";
 import { Window } from "./Window";
-import styles from "./Internships.module.css";
+import styles from "./Experience.module.css";
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-export function Internships() {
+export function Experience() {
   return (
-    <section id="internships" aria-labelledby="internships-heading">
+    <section id="experience" aria-labelledby="experience-heading">
       <Window label="Finder" bodyClassName={styles.finder}>
         <nav className={styles.sidebar} aria-label="Finder sidebar">
           <p className={styles.sidebarTitle} aria-hidden="true">
@@ -21,7 +21,7 @@ export function Internships() {
                 <a
                   className={styles.sidebarLink}
                   href={`#${id}`}
-                  aria-current={id === "internships" ? "location" : undefined}
+                  aria-current={id === "experience" ? "location" : undefined}
                 >
                   {capitalize(label)}
                 </a>
@@ -41,11 +41,11 @@ export function Internships() {
         </nav>
 
         <div className={styles.content}>
-          <SectionHeading id="internships-heading">internships</SectionHeading>
+          <SectionHeading id="experience-heading">experience</SectionHeading>
           <ul className={styles.grid}>
-            {internships.map((internship) => (
-              <li key={internship.org}>
-                <InternshipCard internship={internship} />
+            {experience.map((entry) => (
+              <li key={entry.org}>
+                <ExperienceCard entry={entry} />
               </li>
             ))}
           </ul>

@@ -2,11 +2,9 @@ import type { CSSProperties } from "react";
 import { About } from "./components/About";
 import { Awards } from "./components/Awards";
 import { Contact } from "./components/Contact";
-import { Currently } from "./components/Currently";
 import { Extracurriculars } from "./components/Extracurriculars";
 import { Hero } from "./components/Hero";
-import { Internships } from "./components/Internships";
-import { OnRepeat } from "./components/OnRepeat";
+import { Experience } from "./components/Experience";
 import { Projects } from "./components/Projects";
 import { Skills } from "./components/Skills";
 import { asset } from "./lib/assets";
@@ -27,11 +25,7 @@ export function App() {
         <Hero />
         <main id="main" className={styles.main}>
           <About />
-          <div className={styles.widgets}>
-            <OnRepeat />
-            <Currently />
-          </div>
-          <Internships />
+          <Experience />
           <Extracurriculars />
           <Projects />
           <Skills />

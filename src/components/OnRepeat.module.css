@@ -1,18 +1,18 @@
 .widget {
-  width: 17rem;
-  max-width: 100%;
+  min-width: 0;
 }
 
 .card {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  height: 100%;
   padding: var(--space-3);
   text-decoration: none;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 22px;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 8px 18px rgba(40, 40, 60, 0.18);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }

@@ -30,13 +30,17 @@ export function Extracurriculars() {
                   aria-controls={conversationId}
                   onClick={() => setSelectedId(item.id)}
                 >
-                  <span
-                    className={styles.badge}
-                    style={{ backgroundColor: item.badgeColor }}
-                    aria-hidden="true"
-                  >
-                    {item.badge}
-                  </span>
+                  {item.logo ? (
+                    <img className={styles.logo} src={item.logo} alt={`${item.org} logo`} />
+                  ) : (
+                    <span
+                      className={styles.badge}
+                      style={{ backgroundColor: item.badgeColor }}
+                      aria-hidden="true"
+                    >
+                      {item.badge}
+                    </span>
+                  )}
                   <span className={styles.threadText}>
                     <span className={styles.threadName}>{item.org}</span>
                     <span className={styles.preview}>{item.messages[0]}</span>

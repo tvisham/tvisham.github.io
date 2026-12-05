@@ -1,6 +1,6 @@
 import { photos, type Photo } from "../lib/assets";
 
-export type Internship = {
+export type ExperienceEntry = {
   org: string;
   role: string;
   dates: string;
@@ -10,7 +10,7 @@ export type Internship = {
   images?: Photo[];
 };
 
-export const internships: Internship[] = [
+export const experience: ExperienceEntry[] = [
   {
     org: "Jane Street",
     role: "WiSE",

@@ -1,6 +1,6 @@
 .about {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: stretch;
   gap: var(--space-5);
 }
@@ -47,6 +47,68 @@
   padding: clamp(1.25rem, 3vw, 2.25rem);
 }
 
+/* The intro card sets the height; pieces sit at percentage offsets inside it. */
+.collage {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+}
+
+.piece {
+  --tilt: 0deg;
+
+  position: absolute;
+  z-index: 1;
+  transform: rotate(var(--tilt));
+}
+
+.piece:hover,
+.piece:focus-within {
+  z-index: 4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece {
+    transition: transform 180ms ease;
+  }
+
+  .piece:hover,
+  .piece:focus-within {
+    transform: translateY(-2px) rotate(0deg);
+  }
+}
+
+.postcardPiece {
+  --tilt: -2deg;
+
+  top: 2%;
+  left: 1%;
+  width: 60%;
+}
+
+.notePiece {
+  --tilt: 3deg;
+
+  top: 7%;
+  right: 0;
+  z-index: 2;
+  width: 41%;
+}
+
+.musicPiece {
+  --tilt: -1.5deg;
+
+  right: 2%;
+  bottom: 1%;
+  z-index: 3;
+  width: 60%;
+}
+
+.postcardPiece > .card {
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 18px rgba(40, 40, 60, 0.18);
+}
+
 .postcardBody {
   display: flex;
   flex-direction: column;
@@ -69,18 +131,47 @@
   line-height: 1.65;
 }
 
+/* A small Finder-style file row inside the window. */
+.education {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  background: var(--color-titlebar);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.educationIcon {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--color-pink);
+}
+
+.school {
+  font-weight: 800;
+}
+
+.graduation {
+  color: var(--color-muted);
+}
+
 /* Edge to edge under the title bar; the window is the only frame. */
 .postcard {
   display: block;
   width: 100%;
-  aspect-ratio: 1400 / 943;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
+  object-position: center;
   border-radius: 0;
 }
 
 .hometown {
-  padding: var(--space-4) clamp(1.25rem, 3vw, 2.25rem) var(--space-5);
-  font-size: 1.25rem;
+  padding: var(--space-3) var(--space-4);
+  font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -94,8 +185,44 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .about {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .collage {
+    height: 420px;
+  }
+
+  .postcardPiece {
+    width: 50%;
+  }
+
+  .notePiece {
+    width: 46%;
+  }
+}
+
+@media (max-width: 520px) {
+  .collage {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .piece {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+
+  .notePiece {
+    --tilt: 1.5deg;
+  }
+
+  .musicPiece {
+    --tilt: -1deg;
   }
 }

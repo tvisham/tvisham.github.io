@@ -1,11 +1,9 @@
 .note {
-  width: 16rem;
-  max-width: 100%;
+  min-width: 0;
   padding: var(--space-4) var(--space-5);
   background: #fff6a8;
   border-radius: 6px;
-  box-shadow: 0 8px 18px rgba(40, 70, 110, 0.18);
-  transform: rotate(1.5deg);
+  box-shadow: 0 8px 18px rgba(40, 40, 60, 0.18);
 }
 
 .label {

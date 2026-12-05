@@ -1,13 +1,13 @@
 import { useRef, type ReactNode } from "react";
-import type { Internship } from "../data/internships";
+import type { ExperienceEntry } from "../data/experience";
 import type { Photo } from "../lib/assets";
 import { hasNoHover, usePhotoPreview } from "../hooks/usePhotoPreview";
 import { Icon } from "./Icon";
 import { PhotoPreview } from "./PhotoPreview";
-import styles from "./InternshipCard.module.css";
+import styles from "./ExperienceCard.module.css";
 
-export function InternshipCard({ internship }: { internship: Internship }) {
-  const { org, role, dates, place, bio, images = [] } = internship;
+export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
+  const { org, role, dates, place, bio, images = [] } = entry;
   const hasPhotos = images.length > 0;
 
   const details = (
@@ -29,8 +29,8 @@ export function InternshipCard({ internship }: { internship: Internship }) {
 
   return (
     <PhotoCard
-      id={`internship:${org}`}
-      label={`${org} internship, photo available`}
+      id={`experience:${org}`}
+      label={`${org} experience, photo available`}
       images={images}
     >
       {details}

@@ -23,7 +23,7 @@ Live at **[tvisham.github.io](https://tvisham.github.io)**.
 │   ├── assets/                    # images and GIFs (me.jpg, seattle-postcard.jpg, project demos…)
 │   ├── components/                # one component + CSS module per UI piece
 │   │   ├── Window.tsx, TitleBar.tsx, Folder.tsx, Dock.tsx, Icon.tsx
-│   │   └── Hero, About, Internships, Extracurriculars, Projects, Awards, Skills, Contact
+│   │   └── Hero, About, Experience, Extracurriculars, Projects, Awards, Skills, Contact
 │   ├── data/                      # all site content, with exported TypeScript types
 │   ├── hooks/useInView.ts         # scroll-reveal for the award banners
 │   ├── lib/assets.ts              # looks up images in src/assets by file name
@@ -59,13 +59,14 @@ Components only render data, so content changes happen in `src/data/`:
 
 | File                  | What it holds                                                   |
 | --------------------- | --------------------------------------------------------------- |
-| `profile.ts`          | name, tagline, intro paragraph, postcard, hometown              |
+| `profile.ts`          | name, tagline, intro, education, postcard, hometown             |
 | `links.ts`            | email, GitHub, LinkedIn, résumé path, section nav, contact copy |
-| `internships.ts`      | internship cards                                                |
-| `extracurriculars.ts` | Messages-window conversations                                   |
-| `projects.ts`         | project windows and their links (`"#"` means not filled in yet) |
-| `awards.ts`           | notification banners (icon, tile color, date)                   |
+| `experience.ts`       | experience cards                                                |
+| `projects.ts`         | project windows: description, results, stack, links             |
+| `awards.ts`           | notification banners and the scholarships list                  |
 | `skills.ts`           | the three skill columns                                         |
+| `currently.ts`        | the "on repeat" song and the "currently" sticky note            |
+| `extracurriculars.ts` | Messages-window conversations and logos                         |
 
 **Images:** drop a file into `src/assets/` with the name the data file expects (for example `me.jpg`, `seattle-postcard.jpg`, `boeing.jpg`, `filinglens.gif`) and it shows up automatically. Until then, a labeled placeholder box keeps the layout in place. `sky.jpg` sets the desktop background. Animated project demos also take a first-frame still (`filinglens-still.png`), shown instead of the GIF to visitors who prefer reduced motion.
 

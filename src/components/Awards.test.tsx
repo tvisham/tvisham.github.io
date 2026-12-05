@@ -1,9 +1,9 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { awards } from "../data/awards";
 import { Awards } from "./Awards";
-import { Internships } from "./Internships";
+import { Experience } from "./Experience";
 
 const stemTitle = "STEM Signing Day Honoree";
 const stemUrl =
@@ -33,13 +33,45 @@ describe("Awards", () => {
     expect(banner).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it("keeps the Soroptimist banner non-interactive", () => {
+  it("groups the scholarships into one Scholarships card", () => {
+    render(<Awards />);
+    const card = screen.getByRole("group", { name: "Scholarships" });
+
+    expect(
+      within(card)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent?.replace(" (opens in new tab)", "")),
+    ).toEqual([
+      "InspirASIAN Scholarship",
+      "Soroptimist Scholarship",
+      "Otto Bear Memorial Scholarship",
+    ]);
+
+    const inspirasian = within(card).getByRole("link", { name: /InspirASIAN Scholarship/ });
+    expect(inspirasian).toHaveAttribute("href", "https://inspirasian.us/scholarships");
+    expect(inspirasian).toHaveAttribute("target", "_blank");
+    expect(inspirasian).toHaveAttribute("rel", "noopener noreferrer");
+    expect(within(card).getByRole("link", { name: /Otto Bear/ })).toHaveAttribute(
+      "href",
+      "https://bold.org/scholarships/otto-bear-memorial-scholarship/",
+    );
+    expect(within(card).queryByRole("link", { name: /Soroptimist/ })).toBeNull();
+  });
+
+  it("no longer shows the scholarships as separate award cards", () => {
     render(<Awards />);
 
-    expect(screen.queryByRole("link", { name: /Soroptimist/ })).toBeNull();
     expect(
-      screen.getByRole("heading", { name: "Soroptimist International Scholar" }),
-    ).toBeVisible();
+      screen.queryAllByRole("heading", { level: 3, name: /InspirASIAN|Soroptimist|Otto Bear/ }),
+    ).toHaveLength(0);
+    expect(screen.queryAllByRole("heading", { level: 3, name: "Scholarships" })).toHaveLength(1);
+    expect(awards.some(({ title }) => /InspirASIAN|Soroptimist|Otto Bear/.test(title))).toBe(false);
+  });
+
+  it("uses no # hrefs", () => {
+    const { container } = render(<Awards />);
+
+    expect(container.querySelectorAll('a[href="#"]')).toHaveLength(0);
   });
 
   it("shows no award photos initially", () => {
@@ -102,22 +134,22 @@ describe("Awards", () => {
     }
   });
 
-  it("closes an open internship photo when an award photo opens", async () => {
+  it("closes an open experience photo when an award photo opens", async () => {
     const user = userEvent.setup();
     render(
       <>
-        <Internships />
+        <Experience />
         <Awards />
       </>,
     );
     const janeStreetCard = screen.getByRole("group", {
-      name: "Jane Street internship, photo available",
+      name: "Jane Street experience, photo available",
     });
 
     act(() => janeStreetCard.focus());
     expect(screen.getByRole("img", { name: janeStreetPhoto })).toBeInTheDocument();
 
-    // The internship card keeps focus, so only the shared one-at-a-time rule can close it.
+    // The experience card keeps focus, so only the shared one-at-a-time rule can close it.
     await user.hover(getBannerLink(stemTitle));
     expect(screen.getByRole("img", { name: stemPhoto })).toBeInTheDocument();
     expect(screen.queryByRole("img", { name: janeStreetPhoto })).toBeNull();

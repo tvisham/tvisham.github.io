@@ -1,15 +1,15 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { internships } from "../data/internships";
-import { Internships } from "./Internships";
+import { experience } from "../data/experience";
+import { Experience } from "./Experience";
 
 const janeStreetPhotos = [
   "Tvisha at Jane Street's WiSE program in New York",
   "Tvisha with fellow WiSE participants at Jane Street",
 ];
 const getJaneStreetCard = () =>
-  screen.getByRole("group", { name: "Jane Street internship, photo available" });
+  screen.getByRole("group", { name: "Jane Street experience, photo available" });
 
 const expectJaneStreetPhotos = (visible: boolean) => {
   for (const alt of janeStreetPhotos) {
@@ -30,16 +30,16 @@ const loadPhotos = (sizes: [number, number][]) => {
   });
 };
 
-describe("Internships", () => {
+describe("Experience", () => {
   it("shows no photos initially", () => {
-    render(<Internships />);
+    render(<Experience />);
 
     expect(screen.queryAllByRole("img")).toHaveLength(0);
   });
 
   it("shows both Jane Street photos on hover and hides them on unhover", async () => {
     const user = userEvent.setup();
-    render(<Internships />);
+    render(<Experience />);
 
     await user.hover(getJaneStreetCard());
     expectJaneStreetPhotos(true);
@@ -50,7 +50,7 @@ describe("Internships", () => {
 
   it("shows both Jane Street photos on keyboard focus and hides them on Escape", async () => {
     const user = userEvent.setup();
-    render(<Internships />);
+    render(<Experience />);
 
     act(() => getJaneStreetCard().focus());
     expectJaneStreetPhotos(true);
@@ -61,9 +61,9 @@ describe("Internships", () => {
 
   it("never pops up a photo for cards without one", async () => {
     const user = userEvent.setup();
-    render(<Internships />);
+    render(<Experience />);
 
-    for (const { org, images } of internships) {
+    for (const { org, images } of experience) {
       if (images?.length) continue;
       const card = screen.getByRole("heading", { name: org }).parentElement!;
 
@@ -76,7 +76,7 @@ describe("Internships", () => {
 
   it("shows the Jane Street photos side by side at the same height", async () => {
     const user = userEvent.setup();
-    render(<Internships />);
+    render(<Experience />);
 
     await user.hover(getJaneStreetCard());
     loadPhotos([
@@ -98,7 +98,7 @@ describe("Internships", () => {
 
   it("places the preview beside the card, never above it", async () => {
     const user = userEvent.setup();
-    render(<Internships />);
+    render(<Experience />);
     const card = getJaneStreetCard();
     vi.spyOn(card, "getBoundingClientRect").mockReturnValue(new DOMRect(290, 350, 200, 230));
 

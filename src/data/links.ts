@@ -17,7 +17,7 @@ export const mailto = (subject?: string) =>
 
 /** Sections reachable from the hero folders and the Finder sidebar. */
 export const sectionLinks: SectionLink[] = [
-  { id: "internships", label: "internships" },
+  { id: "experience", label: "experience" },
   { id: "extracurriculars", label: "extracurriculars" },
   { id: "projects", label: "projects" },
   { id: "skills", label: "skills" },

@@ -34,12 +34,94 @@
   gap: var(--space-5);
 }
 
+.card,
 .window {
   height: 100%;
 }
 
+/* Clips the sliding overlay to the demo's rounded corners. */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
 .screenshot {
+  display: block;
   aspect-ratio: 8 / 5;
+}
+
+.overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  color: #fff;
+  background: rgba(20, 20, 30, 0.82);
+  border-radius: 0 0 10px 10px;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+  pointer-events: none;
+}
+
+.card[data-show-stack] .overlay {
+  opacity: 1;
+  transform: none;
+}
+
+.overlayLabel {
+  margin-bottom: var(--space-2);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag {
+  padding: 0.15rem 0.55rem;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-pill);
+}
+
+.touchStack {
+  display: none;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.results li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.results li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.2rem;
+  width: 6px;
+  height: 6px;
+  background: var(--color-pink);
+  border-radius: 50%;
 }
 
 .name {
@@ -76,6 +158,30 @@
 
 .link:hover {
   background: var(--color-folder);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .card[data-show-stack] .overlay {
+    transform: none;
+    transition: opacity 180ms ease;
+  }
+}
+
+@media (hover: none) {
+  .overlay {
+    display: none;
+  }
+
+  .touchStack {
+    display: block;
+    margin-top: var(--space-3);
+  }
+
+  .touchStack .tag {
+    color: var(--color-text);
+    border-color: var(--color-border);
+  }
 }
 
 @media (max-width: 720px) {

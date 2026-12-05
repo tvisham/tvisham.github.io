@@ -1,3 +1,5 @@
+import { asset } from "../lib/assets";
+
 export type ExtracurricularLink = {
   label: string;
   url: string;
@@ -8,7 +10,9 @@ export type Extracurricular = {
   org: string;
   role: string;
   dates: string;
-  /** Short text shown in the round logo badge. */
+  /** Round logo; the initials badge below shows instead while it's missing. */
+  logo?: string;
+  /** Fallback initials and color for the round badge. */
   badge: string;
   badgeColor: string;
   messages: string[];
@@ -19,6 +23,7 @@ export const extracurriculars: Extracurricular[] = [
   {
     id: "cube",
     org: "CUBE Consulting",
+    logo: asset("logos/cube.png"),
     role: "Consultant",
     dates: "Sep 2026–now",
     badge: "CUBE",
@@ -31,6 +36,7 @@ export const extracurriculars: Extracurricular[] = [
   {
     id: "hackillinois",
     org: "HackIllinois",
+    logo: asset("logos/hackillinois.png"),
     role: "Experience Team",
     dates: "Sep 2026–now",
     badge: "HI",
@@ -43,6 +49,7 @@ export const extracurriculars: Extracurricular[] = [
   {
     id: "frc-2910",
     org: "FRC Team 2910",
+    logo: asset("logos/frc-2910.png"),
     role: "Manufacturing Lead",
     dates: "Sep 2022–May 2026",
     badge: "2910",
@@ -56,6 +63,7 @@ export const extracurriculars: Extracurricular[] = [
   {
     id: "deca",
     org: "DECA",
+    logo: asset("logos/deca.png"),
     role: "Top 20 International Finalist",
     dates: "Sep 2022–May 2026",
     badge: "DECA",
