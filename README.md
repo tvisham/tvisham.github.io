@@ -1,7 +1,5 @@
 # tvisham.github.io
 
-My personal portfolio: a macOS-desktop-style site where each section is a floating app window.
-
 ![Screenshot of the portfolio](docs/screenshot.png)
 
 Live at **[tvisham.github.io](https://tvisham.github.io)**.
