@@ -36,8 +36,10 @@ export const profile: Profile = {
   intro: [
     "I'm a ",
     { mark: "computer science" },
-    " student with a statistics minor at the University of Illinois Urbana-Champaign (May 2029). I build ",
-    { mark: "data pipelines, machine-learning models and AI agents" },
+    " student at UIUC with a minor in statistics. I like turning messy problems into ",
+    { mark: "working software" },
+    " and understanding the math behind the decisions. Lately that's meant ",
+    { mark: "full-stack apps, backend APIs and simulations" },
     ".",
   ],
   pennant: asset("uiuc-pennant.png"),

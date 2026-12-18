@@ -5,8 +5,8 @@ import { experience } from "../data/experience";
 import { Experience } from "./Experience";
 
 const janeStreetPhotos = [
-  "Tvisha at Jane Street's WiSE program in New York",
-  "Tvisha with fellow WiSE participants at Jane Street",
+  "Tvisha as a WiSE Program Participant at Jane Street in New York",
+  "Tvisha with fellow WiSE Program Participants at Jane Street",
 ];
 const getJaneStreetCard = () =>
   screen.getByRole("group", { name: "Jane Street experience, photo available" });
@@ -31,6 +31,20 @@ const loadPhotos = (sizes: [number, number][]) => {
 };
 
 describe("Experience", () => {
+  it("shows the updated Jane Street, Boeing and Quadrant details", () => {
+    render(<Experience />);
+
+    expect(screen.getByText("WiSE Program Participant · Jul 2026 · NYC")).toBeInTheDocument();
+    expect(
+      screen.getByText("Software Engineer Intern · Summer 2023 · Redmond, WA"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Production-line case study: traced a bottleneck using Lean Six Sigma and data analysis and presented recommendations to leadership; assembled a 787 rib panel.",
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("shows no photos initially", () => {
     render(<Experience />);
 

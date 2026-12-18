@@ -9,7 +9,7 @@ const stemTitle = "STEM Signing Day Honoree";
 const stemUrl =
   "https://www.boeing.com/company/about-bca/washington/boeing-seahawks-and-partnership-for-learning-honor-50-students-at-stem-signing-day";
 const stemPhoto = "Tvisha Mishra introduced on stage at Washington STEM Signing Day";
-const janeStreetPhoto = "Tvisha at Jane Street's WiSE program in New York";
+const janeStreetPhoto = "Tvisha as a WiSE Program Participant at Jane Street in New York";
 
 const getBannerLink = (title: string) =>
   screen.getByRole("link", { name: `${title} (opens in new tab)` });

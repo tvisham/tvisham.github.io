@@ -66,7 +66,7 @@ describe("About", () => {
     const intro = screen.getByRole("heading", { name: /TVISHA MISHRA/ }).parentElement!;
 
     expect(intro).toHaveTextContent(
-      "I'm a computer science student with a statistics minor at the University of Illinois Urbana-Champaign (May 2029). I build data pipelines, machine-learning models and AI agents.",
+      "I'm a computer science student at UIUC with a minor in statistics. I like turning messy problems into working software and understanding the math behind the decisions. Lately that's meant full-stack apps, backend APIs and simulations.",
     );
     const pennant = container.querySelector(`.${styles.pennant}`)!;
     expect(pennant.getAttribute("src")).toMatch(/uiuc-pennant.*\.png/);

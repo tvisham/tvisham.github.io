@@ -13,19 +13,19 @@ export type ExperienceEntry = {
 export const experience: ExperienceEntry[] = [
   {
     org: "Jane Street",
-    role: "WiSE",
+    role: "WiSE Program Participant",
     dates: "Jul 2026",
     place: "NYC",
     bio: "Flown out for intensive problem-solving sessions in probability, game theory and functional programming with traders and engineers.",
     images: photos(
       {
         path: "jane-street.jpg",
-        alt: "Tvisha at Jane Street's WiSE program in New York",
+        alt: "Tvisha as a WiSE Program Participant at Jane Street in New York",
         objectPosition: "50% 25%",
       },
       {
         path: "jane-street-group.jpg",
-        alt: "Tvisha with fellow WiSE participants at Jane Street",
+        alt: "Tvisha with fellow WiSE Program Participants at Jane Street",
       },
     ),
   },
@@ -34,7 +34,7 @@ export const experience: ExperienceEntry[] = [
     role: "Engineering Intern",
     dates: "Jun–Aug 2025",
     place: "Everett, WA",
-    bio: "Traced a production-line bottleneck with Lean Six Sigma and data analysis and presented the fix to executives; assembled a 787 rib panel.",
+    bio: "Production-line case study: traced a bottleneck using Lean Six Sigma and data analysis and presented recommendations to leadership; assembled a 787 rib panel.",
     images: photos({
       path: "boeing.jpg",
       alt: "Tvisha at Boeing's Everett factory",
@@ -52,8 +52,8 @@ export const experience: ExperienceEntry[] = [
   {
     org: "Quadrant Technologies",
     role: "Software Engineer Intern",
-    dates: "Jun–Aug 2024",
-    place: "Seattle, WA",
+    dates: "Summer 2023",
+    place: "Redmond, WA",
     bio: "Full-stack restaurant billing and customer-insights app with SQL analytics, Azure DevOps CI/CD and an LLM chatbot.",
     images: photos({ path: "quadrant.jpg", alt: "Tvisha at Quadrant Technologies" }),
   },
